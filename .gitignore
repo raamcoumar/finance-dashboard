@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets / local env
+.env
+.env.*
+*.pem
+
+# Local data & DBs
+*.db
+*.sqlite
+*.sqlite3
+data/
+snapshots/
+*.bak.json
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+node_modules/
+
+# keep the example file
+!.env.example

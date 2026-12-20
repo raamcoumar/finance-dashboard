@@ -1,0 +1,23 @@
+services:
+  finance-dashboard:
+    image: ghcr.io/raamcoumar/finance-dashboard:latest
+    # To build from source instead of pulling the published image, uncomment:
+    # build: .
+    container_name: finance-dashboard
+    restart: unless-stopped
+    ports:
+      - "8090:8091"
+    environment:
+      - TZ=Asia/Kolkata
+      - FIN_DB=/data/finance.db
+      # Optional: protect the dashboard with an HTTP login prompt
+      # - FIN_USERNAME=admin
+      # - FIN_PASSWORD=change-me
+      # Optional: AI features (any OpenAI-compatible API)
+      # - AI_API_KEY=sk-...
+      # - AI_BASE_URL=https://api.openai.com/v1
+      # - AI_MODEL=gpt-4o-mini
+      # Optional: daily / weekly digests posted to a Discord channel webhook
+      # - DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+    volumes:
+      - ./data:/data
